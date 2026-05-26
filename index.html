@@ -7,23 +7,24 @@
   <meta name="description" content="Ankit Singh — SDE II at Piramal Finance. Backend systems, distributed correctness, and applied AI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0a0a0c;
       --bg-soft: #131316;
-      --bg-card: #161619;
-      --text: #f0ede6;
-      --text-dim: #8e8b84;
-      --text-dimmer: #56544f;
+      --bg-card: #15151a;
+      --bg-card-hover: #1a1a1f;
+      --text: #ededf0;
+      --text-dim: #8b8b93;
+      --text-dimmer: #555560;
       --accent: #e8a76b;
       --accent-bright: #f5c08a;
-      --accent-soft: rgba(232, 167, 107, 0.14);
-      --accent-glow: rgba(232, 167, 107, 0.35);
-      --rule: #25252a;
-      --rule-bright: #34343a;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'JetBrains Mono', ui-monospace, monospace;
+      --accent-soft: rgba(232, 167, 107, 0.12);
+      --accent-glow: rgba(232, 167, 107, 0.3);
+      --rule: #232328;
+      --rule-bright: #30303a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,62 +33,64 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
+      font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      letter-spacing: 0.005em;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.005em;
       overflow-x: hidden;
+      font-feature-settings: "cv11", "ss01", "ss03";
     }
 
-    /* Animated gradient hero background */
+    /* Hero gradient background — warm tan only, no purple */
     .hero-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.5;
+      opacity: 0.6;
     }
     .hero-bg::before {
       content: '';
       position: absolute;
-      top: -20%;
+      top: -15%;
       left: -10%;
-      width: 60%;
-      height: 70%;
-      background: radial-gradient(ellipse at center, var(--accent-glow), transparent 60%);
-      filter: blur(80px);
-      animation: float1 16s ease-in-out infinite;
+      width: 70%;
+      height: 80%;
+      background: radial-gradient(ellipse at center, var(--accent-glow), transparent 65%);
+      filter: blur(90px);
+      animation: float1 18s ease-in-out infinite;
     }
     .hero-bg::after {
       content: '';
       position: absolute;
-      top: 10%;
-      right: -10%;
+      top: 30%;
+      right: -15%;
       width: 50%;
-      height: 60%;
-      background: radial-gradient(ellipse at center, rgba(120, 80, 180, 0.18), transparent 60%);
+      height: 50%;
+      background: radial-gradient(ellipse at center, rgba(232, 167, 107, 0.15), transparent 65%);
       filter: blur(100px);
-      animation: float2 20s ease-in-out infinite;
+      animation: float2 22s ease-in-out infinite;
     }
 
     @keyframes float1 {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, 30px) scale(1.1); }
+      50% { transform: translate(50px, 40px) scale(1.1); }
     }
     @keyframes float2 {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-30px, 40px) scale(1.15); }
+      50% { transform: translate(-40px, 50px) scale(1.15); }
     }
 
-    /* Grain overlay */
+    /* Subtle grain */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.035;
+      opacity: 0.03;
       mix-blend-mode: overlay;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -95,41 +98,34 @@
     .wrap {
       max-width: 760px;
       margin: 0 auto;
-      padding: 80px 32px 120px;
+      padding: 80px 32px 96px;
       position: relative;
       z-index: 2;
     }
 
     /* ========== HERO ========== */
     header {
-      margin-bottom: 96px;
+      margin-bottom: 88px;
       opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
     }
 
     .hero-top {
       display: flex;
       align-items: center;
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: 20px;
+      margin-bottom: 36px;
     }
 
     .avatar {
-      width: 72px;
-      height: 72px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent) 0%, #c48656 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 28px;
-      color: var(--bg);
       flex-shrink: 0;
       position: relative;
-      box-shadow: 0 0 0 1px var(--rule-bright), 0 8px 32px rgba(232, 167, 107, 0.25);
+      box-shadow: 0 0 0 1px var(--rule-bright), 0 4px 24px rgba(0, 0, 0, 0.4);
       overflow: hidden;
+      background: var(--bg-card);
     }
     .avatar img {
       width: 100%;
@@ -137,163 +133,137 @@
       object-fit: cover;
       border-radius: 50%;
     }
-    /* Subtle pulsing ring */
-    .avatar::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1px solid var(--accent);
-      opacity: 0;
-      animation: ring 3s ease-out infinite;
-    }
-    @keyframes ring {
-      0% { opacity: 0.6; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.3); }
-    }
 
     .hero-meta {
       flex: 1;
       min-width: 0;
     }
 
-    .location-pill {
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 11px;
-      background: var(--bg-card);
-      border: 1px solid var(--rule);
-      border-radius: 100px;
-      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
     }
-    .location-pill .dot {
+    .status .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 0 6px #4ade80;
     }
 
     .role-line {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-dim);
-      letter-spacing: 0.05em;
+      letter-spacing: -0.005em;
     }
-    .role-line .at { color: var(--accent); }
+    .role-line .at { color: var(--accent); font-weight: 500; }
 
     .name {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 64px;
-      line-height: 1;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 52px;
+      line-height: 1.05;
       letter-spacing: -0.035em;
       color: var(--text);
-      margin-bottom: 28px;
-      font-variation-settings: "opsz" 144;
-    }
-    .name .accent-letter {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent);
-      font-variation-settings: "opsz" 144, "SOFT" 100;
+      margin-bottom: 24px;
     }
 
     .tagline {
-      font-family: var(--font-display);
-      font-size: 22px;
-      line-height: 1.45;
+      font-size: 17px;
+      line-height: 1.55;
       color: var(--text);
       font-weight: 400;
-      letter-spacing: -0.01em;
-      max-width: 600px;
+      letter-spacing: -0.012em;
+      max-width: 580px;
       margin-bottom: 36px;
-      font-variation-settings: "opsz" 24;
     }
-    .tagline .highlight {
-      background: linear-gradient(180deg, transparent 60%, var(--accent-soft) 60%);
-      padding: 0 2px;
+    .tagline .accent-text {
+      color: var(--accent);
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .links a, .links button {
       color: var(--text-dim);
       text-decoration: none;
-      font-family: var(--font-body);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      padding: 9px 14px;
       background: var(--bg-card);
       border: 1px solid var(--rule);
-      border-radius: 100px;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .links a:hover, .links button:hover {
-      color: var(--accent-bright);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+      color: var(--text);
+      border-color: var(--rule-bright);
+      background: var(--bg-card-hover);
     }
 
     .links button.copied {
       color: #4ade80;
-      border-color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.4);
+      background: rgba(74, 222, 128, 0.06);
     }
 
     .links .arrow {
       display: inline-block;
-      transition: transform 0.25s;
+      color: var(--text-dimmer);
+      transition: transform 0.2s, color 0.2s;
+      font-size: 11px;
     }
-    .links a:hover .arrow {
-      transform: translate(2px, -2px);
+    .links a:hover .arrow, .links button:hover .arrow {
+      transform: translate(1px, -1px);
+      color: var(--accent);
     }
 
     /* ========== SECTIONS ========== */
     section {
-      margin-bottom: 80px;
+      margin-bottom: 72px;
       opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    section:nth-of-type(1) { animation-delay: 0.25s; }
-    section:nth-of-type(2) { animation-delay: 0.35s; }
-    section:nth-of-type(3) { animation-delay: 0.45s; }
-    section:nth-of-type(4) { animation-delay: 0.55s; }
-    section:nth-of-type(5) { animation-delay: 0.65s; }
+    section:nth-of-type(1) { animation-delay: 0.2s; }
+    section:nth-of-type(2) { animation-delay: 0.28s; }
+    section:nth-of-type(3) { animation-delay: 0.36s; }
+    section:nth-of-type(4) { animation-delay: 0.44s; }
+    section:nth-of-type(5) { animation-delay: 0.52s; }
 
     .section-label {
       display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 40px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
     }
     .section-num {
-      font-family: var(--font-body);
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--accent);
-      letter-spacing: 0.1em;
+      letter-spacing: 0;
     }
     .section-title {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text);
-      font-variation-settings: "opsz" 48;
     }
     .section-line {
       flex: 1;
@@ -305,23 +275,29 @@
     .about p {
       color: var(--text-dim);
       max-width: 600px;
-      margin-bottom: 16px;
-      font-size: 14px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
     }
     .about p:last-child { margin-bottom: 0; }
     .about strong {
       color: var(--text);
       font-weight: 500;
     }
-    .about .accent-word {
+    .about code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
       color: var(--accent);
-      font-weight: 500;
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: -0.01em;
     }
 
-    /* Experience cards */
+    /* Experience */
     .job {
       position: relative;
-      padding: 24px 0 28px;
+      padding: 20px 0 24px;
       border-bottom: 1px solid var(--rule);
     }
     .job:last-child { border-bottom: none; }
@@ -332,51 +308,52 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .job-company {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 500;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
       color: var(--text);
-      letter-spacing: -0.015em;
-      font-variation-settings: "opsz" 36;
+      letter-spacing: -0.018em;
     }
 
     .job-date {
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-dimmer);
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
     }
 
     .job-role {
       font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 20px;
+      color: var(--text-dim);
+      margin-bottom: 18px;
     }
+    .job-role .accent-text { color: var(--accent); }
 
     .role-block {
-      margin-top: 28px;
-      padding: 20px 0 0 20px;
-      border-left: 2px solid var(--rule);
+      margin-top: 24px;
+      padding: 14px 0 0 22px;
+      border-left: 1px solid var(--rule);
       position: relative;
     }
     .role-block::before {
       content: '';
       position: absolute;
-      left: -5px;
-      top: 26px;
+      left: -4.5px;
+      top: 22px;
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--bg);
-      border: 2px solid var(--rule);
+      border: 1.5px solid var(--rule-bright);
     }
     .role-block.promoted::before {
       background: var(--accent);
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
+      box-shadow: 0 0 0 4px rgba(232, 167, 107, 0.15);
     }
 
     .role-head {
@@ -385,23 +362,23 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .role-title {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text);
       font-weight: 500;
+      letter-spacing: -0.005em;
     }
-    .role-block.promoted .role-title::before {
-      content: '↑ ';
+    .role-block.promoted .role-title {
       color: var(--accent);
     }
 
     .role-date {
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-dimmer);
-      letter-spacing: 0.06em;
     }
 
     .job ul {
@@ -411,17 +388,17 @@
     .job li {
       font-size: 13.5px;
       color: var(--text-dim);
-      padding-left: 22px;
+      padding-left: 18px;
       position: relative;
-      margin-bottom: 12px;
-      line-height: 1.65;
+      margin-bottom: 10px;
+      line-height: 1.62;
     }
     .job li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 12px;
-      width: 12px;
+      top: 11px;
+      width: 8px;
       height: 1px;
       background: var(--text-dimmer);
     }
@@ -430,31 +407,39 @@
       font-weight: 500;
     }
     .metric {
+      font-family: var(--font-mono);
       color: var(--accent);
       font-weight: 500;
+      font-size: 12.5px;
+      letter-spacing: -0.02em;
     }
 
     /* Projects */
     .project {
-      padding: 28px 0;
+      padding: 20px 0;
       border-bottom: 1px solid var(--rule);
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 24px;
+      gap: 20px;
       align-items: baseline;
-      transition: background 0.3s;
+      transition: background 0.25s;
+      border-radius: 6px;
     }
     .project:last-child { border-bottom: none; }
-    .project:hover { background: linear-gradient(to right, var(--accent-soft), transparent 70%); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+    .project:hover {
+      background: var(--bg-card);
+      margin: 0 -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
 
     .project-title {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 500;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
       color: var(--text);
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
-      font-variation-settings: "opsz" 36;
+      letter-spacing: -0.018em;
+      margin-bottom: 6px;
     }
 
     .project-desc {
@@ -462,103 +447,98 @@
       color: var(--text-dim);
       margin-bottom: 12px;
       line-height: 1.6;
+      max-width: 540px;
     }
 
     .project-stack {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .project-stack span {
+      font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--text-dimmer);
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      padding: 3px 8px;
       background: var(--bg-card);
       border: 1px solid var(--rule);
-      border-radius: 100px;
+      border-radius: 4px;
+    }
+    .project:hover .project-stack span {
+      background: var(--bg-card-hover);
     }
 
     .project-date {
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-dimmer);
-      letter-spacing: 0.06em;
       white-space: nowrap;
     }
 
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 20px 24px;
+      grid-template-columns: 140px 1fr;
+      gap: 16px 24px;
       font-size: 13.5px;
     }
     .skills-grid dt {
-      color: var(--accent);
+      font-family: var(--font-mono);
+      color: var(--text-dim);
       font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       padding-top: 2px;
     }
     .skills-grid dd {
-      color: var(--text-dim);
+      color: var(--text);
+      font-weight: 400;
     }
 
-    /* Achievements */
+    /* Achievements — clean list, no decorative icons */
     .achievements {
       display: grid;
-      gap: 20px;
+      gap: 14px;
     }
     .achievement {
-      padding: 20px 24px;
+      padding: 16px 20px;
       background: var(--bg-card);
       border: 1px solid var(--rule);
-      border-radius: 12px;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      transition: all 0.3s;
+      border-radius: 8px;
+      transition: all 0.2s;
     }
     .achievement:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      border-color: var(--rule-bright);
+      background: var(--bg-card-hover);
     }
-    .achievement-icon {
-      font-family: var(--font-display);
-      font-size: 28px;
-      color: var(--accent);
-      font-weight: 500;
-      flex-shrink: 0;
-      width: 40px;
-      text-align: center;
-    }
-    .achievement-content {
+    .achievement-headline {
       font-size: 13.5px;
-      color: var(--text-dim);
-      line-height: 1.55;
-    }
-    .achievement-content strong {
       color: var(--text);
       font-weight: 500;
-      display: block;
-      font-family: var(--font-display);
-      font-size: 16px;
-      margin-bottom: 2px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.005em;
+      margin-bottom: 4px;
+    }
+    .achievement-headline .metric {
+      font-size: 13px;
+    }
+    .achievement-detail {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
     }
 
     /* Footer */
     footer {
-      margin-top: 96px;
-      padding-top: 32px;
+      margin-top: 80px;
+      padding-top: 28px;
       border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-dimmer);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      letter-spacing: 0.05em;
     }
     footer a {
       color: var(--text-dim);
@@ -569,32 +549,25 @@
 
     /* Animations */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.9); }
     }
 
     /* Mobile */
     @media (max-width: 640px) {
-      .wrap { padding: 56px 22px 96px; }
-      .name { font-size: 44px; }
-      .tagline { font-size: 18px; }
-      .section-title { font-size: 24px; }
-      .job-company { font-size: 20px; }
-      .project-title { font-size: 18px; }
+      .wrap { padding: 56px 22px 80px; }
+      .name { font-size: 38px; }
+      .tagline { font-size: 15px; }
+      .section-title { font-size: 14px; }
+      .job-company { font-size: 16px; }
       .skills-grid {
         grid-template-columns: 1fr;
-        gap: 6px 0;
+        gap: 4px 0;
       }
-      .skills-grid dt { padding-top: 14px; }
+      .skills-grid dt { padding-top: 12px; }
       .project { grid-template-columns: 1fr; }
       .project-date { order: -1; }
-      .avatar { width: 60px; height: 60px; font-size: 24px; }
-      .achievement { padding: 16px; gap: 14px; }
-      .achievement-icon { font-size: 22px; width: 30px; }
+      .avatar { width: 56px; height: 56px; }
     }
 
     ::selection {
@@ -605,18 +578,19 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 32px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(16px);
       background: var(--bg-card);
-      border: 1px solid #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
       color: #4ade80;
-      padding: 12px 20px;
-      border-radius: 100px;
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      letter-spacing: 0;
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       z-index: 100;
       pointer-events: none;
     }
@@ -633,13 +607,13 @@
 
     <header>
       <div class="hero-top">
-        <div class="avatar" id="avatar">
+        <div class="avatar">
           <img src="photo.jpg" alt="Ankit Singh" />
         </div>
         <div class="hero-meta">
-          <div class="location-pill">
+          <div class="status">
             <span class="dot"></span>
-            <span>Bengaluru · Available for conversations</span>
+            <span>Bengaluru, IN</span>
           </div>
           <div class="role-line">
             Software Development Engineer II <span class="at">@</span> Piramal Finance
@@ -647,18 +621,19 @@
         </div>
       </div>
 
-      <h1 class="name">Ankit <span class="accent-letter">Singh</span></h1>
+      <h1 class="name">Ankit Singh</h1>
 
       <p class="tagline">
-        I build <span class="highlight">backend systems</span> that quietly do the right thing at scale —
-        distributed correctness, smart caching, and applied AI behind interfaces nobody thinks about.
+        I build backend systems that quietly do the right thing at scale —
+        <span class="accent-text">distributed correctness, smart caching, and applied AI</span>
+        behind interfaces nobody thinks about.
       </p>
 
       <nav class="links">
         <a href="mailto:raghuvanshiankit2000@gmail.com">
           Email <span class="arrow">↗</span>
         </a>
-        <button id="phone-btn" type="button" aria-label="Reveal phone number">
+        <button id="phone-btn" type="button" aria-label="Copy phone number to clipboard">
           Phone <span class="arrow">↗</span>
         </button>
         <a href="https://www.linkedin.com/in/ankit-singh-9b6218209/" target="_blank" rel="noopener">
@@ -679,20 +654,21 @@
     <section>
       <div class="section-label">
         <span class="section-num">01</span>
-        <h2 class="section-title">About</h2>
+        <span class="section-title">About</span>
         <span class="section-line"></span>
       </div>
       <div class="about">
         <p>
-          Most of the work I'm proudest of looks small on paper — a <span class="accent-word">distributed lock</span>,
-          a <span class="accent-word">Bloom filter</span>, a <span class="accent-word">delta-sync pipeline</span> —
-          but removes whole categories of failure from the systems behind it.
+          Most of the work I'm proudest of looks small on paper — a <code>distributed lock</code>,
+          a <code>Bloom filter</code>, a <code>delta-sync pipeline</code> — but removes whole
+          categories of failure from the systems behind it.
         </p>
         <p>
           Graduated from <strong>IIT (BHU) Varanasi</strong> in 2023. Spent three years at
-          <strong>Medline</strong> shipping backend infrastructure for a 1M-orders-a-day e-commerce platform,
-          was promoted to <strong>Developer Software Engineer</strong> in January 2026, and recently joined
-          <strong>Piramal Finance</strong> as an <strong>SDE II</strong> on the Embedded Finance team.
+          <strong>Medline</strong> shipping backend infrastructure for a 1M-orders-a-day platform,
+          was promoted to <strong>Developer Software Engineer</strong> in January 2026, and recently
+          joined <strong>Piramal Finance</strong> as an <strong>SDE II</strong> on the Embedded
+          Finance team.
         </p>
       </div>
     </section>
@@ -700,16 +676,16 @@
     <section>
       <div class="section-label">
         <span class="section-num">02</span>
-        <h2 class="section-title">Experience</h2>
+        <span class="section-title">Experience</span>
         <span class="section-line"></span>
       </div>
 
       <div class="job">
         <div class="job-head">
           <div class="job-company">Piramal Finance</div>
-          <div class="job-date">MAY 2026 — PRESENT</div>
+          <div class="job-date">May 2026 — Present</div>
         </div>
-        <div class="job-role">Software Development Engineer II · Bengaluru</div>
+        <div class="job-role">Software Development Engineer II <span class="accent-text">·</span> Bengaluru, IN</div>
         <ul>
           <li>
             Contributing to the Embedded Finance team's lending platform that powers partner
@@ -722,14 +698,14 @@
       <div class="job">
         <div class="job-head">
           <div class="job-company">Medline Industries</div>
-          <div class="job-date">JUN 2023 — MAY 2026</div>
+          <div class="job-date">Jun 2023 — May 2026</div>
         </div>
-        <div class="job-role">Pune · Healthcare distribution, 1M+ daily orders</div>
+        <div class="job-role">Pune, IN <span class="accent-text">·</span> Healthcare distribution, 1M+ daily orders</div>
 
         <div class="role-block promoted">
           <div class="role-head">
-            <div class="role-title">Developer Software Engineer</div>
-            <div class="role-date">JAN 2026 — MAY 2026</div>
+            <div class="role-title">↑ Developer Software Engineer</div>
+            <div class="role-date">Jan 2026 — May 2026</div>
           </div>
           <ul>
             <li>
@@ -754,7 +730,7 @@
         <div class="role-block">
           <div class="role-head">
             <div class="role-title">Associate Software Engineer</div>
-            <div class="role-date">JUN 2023 — JAN 2026</div>
+            <div class="role-date">Jun 2023 — Jan 2026</div>
           </div>
           <ul>
             <li>
@@ -789,9 +765,9 @@
       <div class="job">
         <div class="job-head">
           <div class="job-company">Badhan</div>
-          <div class="job-date">MAY 2022 — JUN 2022</div>
+          <div class="job-date">May 2022 — Jun 2022</div>
         </div>
-        <div class="job-role">Software Engineering Intern · Chennai</div>
+        <div class="job-role">Software Engineering Intern <span class="accent-text">·</span> Chennai, IN</div>
         <ul>
           <li>
             Developed a Java CLI (Lettuce) for managing 10+ Azure Redis clusters with
@@ -808,7 +784,7 @@
     <section>
       <div class="section-label">
         <span class="section-num">03</span>
-        <h2 class="section-title">Selected projects</h2>
+        <span class="section-title">Selected projects</span>
         <span class="section-line"></span>
       </div>
 
@@ -820,10 +796,10 @@
             Ollama for context-aware responses. Containerized with Docker, deployed on AKS.
           </div>
           <div class="project-stack">
-            <span>SPRING BOOT</span><span>WEAVIATE</span><span>OLLAMA</span><span>DOCKER</span><span>AKS</span>
+            <span>spring boot</span><span>weaviate</span><span>ollama</span><span>docker</span><span>aks</span>
           </div>
         </div>
-        <div class="project-date">AUG — OCT 2025</div>
+        <div class="project-date">Aug — Oct 2025</div>
       </div>
 
       <div class="project">
@@ -835,17 +811,17 @@
             release tracking across non-prod and prod.
           </div>
           <div class="project-stack">
-            <span>AKS</span><span>AZURE FUNCTIONS</span><span>COSMOS DB</span><span>JENKINS</span><span>NEXT.JS</span>
+            <span>aks</span><span>azure functions</span><span>cosmos db</span><span>jenkins</span><span>next.js</span>
           </div>
         </div>
-        <div class="project-date">JUN — JUL 2024</div>
+        <div class="project-date">Jun — Jul 2024</div>
       </div>
     </section>
 
     <section>
       <div class="section-label">
         <span class="section-num">04</span>
-        <h2 class="section-title">Stack</h2>
+        <span class="section-title">Stack</span>
         <span class="section-line"></span>
       </div>
       <dl class="skills-grid">
@@ -863,28 +839,31 @@
     <section>
       <div class="section-label">
         <span class="section-num">05</span>
-        <h2 class="section-title">Selected achievements</h2>
+        <span class="section-title">Achievements</span>
         <span class="section-line"></span>
       </div>
       <div class="achievements">
         <div class="achievement">
-          <div class="achievement-icon">✦</div>
-          <div class="achievement-content">
-            <strong>JEE Advanced AIR 4027</strong>
-            JEE Main AIR 2971 (2019) — top 0.3% nationally among 1.2M+ candidates.
+          <div class="achievement-headline">
+            JEE Advanced <span class="metric">AIR 4027</span> / JEE Main <span class="metric">AIR 2971</span>
+          </div>
+          <div class="achievement-detail">
+            2019 — top 0.3% nationally among 1.2M+ candidates.
           </div>
         </div>
         <div class="achievement">
-          <div class="achievement-icon">◆</div>
-          <div class="achievement-content">
-            <strong>CodeChef rank 47 / 12,000</strong>
-            Starters 43 (top 0.4%); Specialist on Codeforces; 6-star on HackerRank.
+          <div class="achievement-headline">
+            CodeChef Starters 43 — Ranked <span class="metric">47/12,000</span>
+          </div>
+          <div class="achievement-detail">
+            Top 0.4%. Specialist on Codeforces, 6-star on HackerRank.
           </div>
         </div>
         <div class="achievement">
-          <div class="achievement-icon">✸</div>
-          <div class="achievement-content">
-            <strong>1,500+ problems solved</strong>
+          <div class="achievement-headline">
+            <span class="metric">1,500+</span> problems solved
+          </div>
+          <div class="achievement-detail">
             Across competitive programming, DSA, and system design platforms.
           </div>
         </div>
@@ -892,15 +871,14 @@
     </section>
 
     <footer>
-      <div>© 2026 · Ankit Singh</div>
+      <div>© 2026 Ankit Singh</div>
       <div><a href="mailto:raghuvanshiankit2000@gmail.com">raghuvanshiankit2000@gmail.com</a></div>
     </footer>
   </div>
 
-  <div class="toast" id="toast">PHONE NUMBER COPIED TO CLIPBOARD</div>
+  <div class="toast" id="toast">+91 9939207107 copied</div>
 
   <script>
-    // Phone: copy to clipboard on click, show toast
     const phoneBtn = document.getElementById('phone-btn');
     const toast = document.getElementById('toast');
     const PHONE = '+91 9939207107';
@@ -909,7 +887,6 @@
       try {
         await navigator.clipboard.writeText(PHONE);
       } catch (e) {
-        // Fallback for older browsers
         const ta = document.createElement('textarea');
         ta.value = PHONE;
         document.body.appendChild(ta);
