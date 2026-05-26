@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Singh — Software Development Engineer II</title>
+  <meta name="description" content="Ankit Singh — SDE II at Piramal Finance. Backend systems, distributed correctness, and applied AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --bg-soft: #131316;
+      --bg-card: #161619;
+      --text: #f0ede6;
+      --text-dim: #8e8b84;
+      --text-dimmer: #56544f;
+      --accent: #e8a76b;
+      --accent-bright: #f5c08a;
+      --accent-soft: rgba(232, 167, 107, 0.14);
+      --accent-glow: rgba(232, 167, 107, 0.35);
+      --rule: #25252a;
+      --rule-bright: #34343a;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.005em;
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient hero background */
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 70%;
+      background: radial-gradient(ellipse at center, var(--accent-glow), transparent 60%);
+      filter: blur(80px);
+      animation: float1 16s ease-in-out infinite;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: -10%;
+      width: 50%;
+      height: 60%;
+      background: radial-gradient(ellipse at center, rgba(120, 80, 180, 0.18), transparent 60%);
+      filter: blur(100px);
+      animation: float2 20s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.1); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, 40px) scale(1.15); }
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ========== HERO ========== */
+    header {
+      margin-bottom: 96px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #c48656 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      color: var(--bg);
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 0 0 1px var(--rule-bright), 0 8px 32px rgba(232, 167, 107, 0.25);
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    /* Subtle pulsing ring */
+    .avatar::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      opacity: 0;
+      animation: ring 3s ease-out infinite;
+    }
+    @keyframes ring {
+      0% { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    .hero-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .location-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .role-line {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+    .role-line .at { color: var(--accent); }
+
+    .name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      margin-bottom: 28px;
+      font-variation-settings: "opsz" 144;
+    }
+    .name .accent-letter {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+
+    .tagline {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--text);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      max-width: 600px;
+      margin-bottom: 36px;
+      font-variation-settings: "opsz" 24;
+    }
+    .tagline .highlight {
+      background: linear-gradient(180deg, transparent 60%, var(--accent-soft) 60%);
+      padding: 0 2px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .links a, .links button {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .links a:hover, .links button:hover {
+      color: var(--accent-bright);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .links button.copied {
+      color: #4ade80;
+      border-color: #4ade80;
+    }
+
+    .links .arrow {
+      display: inline-block;
+      transition: transform 0.25s;
+    }
+    .links a:hover .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      margin-bottom: 80px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    section:nth-of-type(1) { animation-delay: 0.25s; }
+    section:nth-of-type(2) { animation-delay: 0.35s; }
+    section:nth-of-type(3) { animation-delay: 0.45s; }
+    section:nth-of-type(4) { animation-delay: 0.55s; }
+    section:nth-of-type(5) { animation-delay: 0.65s; }
+
+    .section-label {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-num {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variation-settings: "opsz" 48;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--rule), transparent);
+    }
+
+    /* About */
+    .about p {
+      color: var(--text-dim);
+      max-width: 600px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .about p:last-child { margin-bottom: 0; }
+    .about strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .about .accent-word {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Experience cards */
+    .job {
+      position: relative;
+      padding: 24px 0 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .job:last-child { border-bottom: none; }
+
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .job-company {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      font-variation-settings: "opsz" 36;
+    }
+
+    .job-date {
+      font-size: 11px;
+      color: var(--text-dimmer);
+      letter-spacing: 0.08em;
+    }
+
+    .job-role {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .role-block {
+      margin-top: 28px;
+      padding: 20px 0 0 20px;
+      border-left: 2px solid var(--rule);
+      position: relative;
+    }
+    .role-block::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 26px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--rule);
+    }
+    .role-block.promoted::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-title {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .role-block.promoted .role-title::before {
+      content: '↑ ';
+      color: var(--accent);
+    }
+
+    .role-date {
+      font-size: 11px;
+      color: var(--text-dimmer);
+      letter-spacing: 0.06em;
+    }
+
+    .job ul {
+      list-style: none;
+      padding: 0;
+    }
+    .job li {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .job li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 12px;
+      height: 1px;
+      background: var(--text-dimmer);
+    }
+    .job li strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .metric {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .project {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      transition: background 0.3s;
+    }
+    .project:last-child { border-bottom: none; }
+    .project:hover { background: linear-gradient(to right, var(--accent-soft), transparent 70%); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      font-variation-settings: "opsz" 36;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .project-stack span {
+      font-size: 10.5px;
+      color: var(--text-dimmer);
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+    }
+
+    .project-date {
+      font-size: 11px;
+      color: var(--text-dimmer);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px 24px;
+      font-size: 13.5px;
+    }
+    .skills-grid dt {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+    .skills-grid dd {
+      color: var(--text-dim);
+    }
+
+    /* Achievements */
+    .achievements {
+      display: grid;
+      gap: 20px;
+    }
+    .achievement {
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      transition: all 0.3s;
+    }
+    .achievement:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .achievement-icon {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--accent);
+      font-weight: 500;
+      flex-shrink: 0;
+      width: 40px;
+      text-align: center;
+    }
+    .achievement-content {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+    .achievement-content strong {
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 96px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      font-size: 11px;
+      color: var(--text-dimmer);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      letter-spacing: 0.05em;
+    }
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--accent); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .wrap { padding: 56px 22px 96px; }
+      .name { font-size: 44px; }
+      .tagline { font-size: 18px; }
+      .section-title { font-size: 24px; }
+      .job-company { font-size: 20px; }
+      .project-title { font-size: 18px; }
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 6px 0;
+      }
+      .skills-grid dt { padding-top: 14px; }
+      .project { grid-template-columns: 1fr; }
+      .project-date { order: -1; }
+      .avatar { width: 60px; height: 60px; font-size: 24px; }
+      .achievement { padding: 16px; gap: 14px; }
+      .achievement-icon { font-size: 22px; width: 30px; }
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card);
+      border: 1px solid #4ade80;
+      color: #4ade80;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <header>
+      <div class="hero-top">
+        <div class="avatar" id="avatar">
+          <img src="photo.jpg" alt="Ankit Singh" />
+        </div>
+        <div class="hero-meta">
+          <div class="location-pill">
+            <span class="dot"></span>
+            <span>Bengaluru · Available for conversations</span>
+          </div>
+          <div class="role-line">
+            Software Development Engineer II <span class="at">@</span> Piramal Finance
+          </div>
+        </div>
+      </div>
+
+      <h1 class="name">Ankit <span class="accent-letter">Singh</span></h1>
+
+      <p class="tagline">
+        I build <span class="highlight">backend systems</span> that quietly do the right thing at scale —
+        distributed correctness, smart caching, and applied AI behind interfaces nobody thinks about.
+      </p>
+
+      <nav class="links">
+        <a href="mailto:raghuvanshiankit2000@gmail.com">
+          Email <span class="arrow">↗</span>
+        </a>
+        <button id="phone-btn" type="button" aria-label="Reveal phone number">
+          Phone <span class="arrow">↗</span>
+        </button>
+        <a href="https://www.linkedin.com/in/ankit-singh-9b6218209/" target="_blank" rel="noopener">
+          LinkedIn <span class="arrow">↗</span>
+        </a>
+        <a href="https://github.com/noobkick-star" target="_blank" rel="noopener">
+          GitHub <span class="arrow">↗</span>
+        </a>
+        <a href="https://leetcode.com/u/noobkick/" target="_blank" rel="noopener">
+          LeetCode <span class="arrow">↗</span>
+        </a>
+        <a href="Ankit_Singh_Resume.pdf" target="_blank">
+          Résumé <span class="arrow">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <section>
+      <div class="section-label">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="about">
+        <p>
+          Most of the work I'm proudest of looks small on paper — a <span class="accent-word">distributed lock</span>,
+          a <span class="accent-word">Bloom filter</span>, a <span class="accent-word">delta-sync pipeline</span> —
+          but removes whole categories of failure from the systems behind it.
+        </p>
+        <p>
+          Graduated from <strong>IIT (BHU) Varanasi</strong> in 2023. Spent three years at
+          <strong>Medline</strong> shipping backend infrastructure for a 1M-orders-a-day e-commerce platform,
+          was promoted to <strong>Developer Software Engineer</strong> in January 2026, and recently joined
+          <strong>Piramal Finance</strong> as an <strong>SDE II</strong> on the Embedded Finance team.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Experience</h2>
+        <span class="section-line"></span>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-company">Piramal Finance</div>
+          <div class="job-date">MAY 2026 — PRESENT</div>
+        </div>
+        <div class="job-role">Software Development Engineer II · Bengaluru</div>
+        <ul>
+          <li>
+            Contributing to the Embedded Finance team's lending platform that powers partner
+            integrations across the full customer lifecycle — onboarding, KYC, underwriting,
+            and loan disbursement.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-company">Medline Industries</div>
+          <div class="job-date">JUN 2023 — MAY 2026</div>
+        </div>
+        <div class="job-role">Pune · Healthcare distribution, 1M+ daily orders</div>
+
+        <div class="role-block promoted">
+          <div class="role-head">
+            <div class="role-title">Developer Software Engineer</div>
+            <div class="role-date">JAN 2026 — MAY 2026</div>
+          </div>
+          <ul>
+            <li>
+              Diagnosed and fixed a memory leak in Spring Security by replacing per-user token
+              caching with a shared-token model, evicting 200K+ stale entries and cutting heap
+              usage by <span class="metric">30%</span>.
+            </li>
+            <li>
+              Designed orchestration logic on top of Factory.ai primitives for a
+              <strong>3-agent code generation and review pipeline</strong>, using structured JSON
+              context handoffs that decoupled agent responsibilities and cut measured per-task
+              token consumption by <span class="metric">~40%</span>.
+            </li>
+            <li>
+              Mentored 5 junior engineers on testing practices (coverage 40% → 85%) and led load
+              testing at <span class="metric">10K concurrent users / 50K RPS</span> to validate
+              peak-season reliability.
+            </li>
+          </ul>
+        </div>
+
+        <div class="role-block">
+          <div class="role-head">
+            <div class="role-title">Associate Software Engineer</div>
+            <div class="role-date">JUN 2023 — JAN 2026</div>
+          </div>
+          <ul>
+            <li>
+              Eliminated duplicate order incidents
+              (<span class="metric">200/month → 0</span>) by introducing Redisson distributed
+              locks with TTL, ensuring exactly-once order processing at 1M+ daily scale.
+            </li>
+            <li>
+              Redesigned the Bloomreach search indexing pipeline from nightly batch to hourly
+              delta syncs, shrinking index size by
+              <span class="metric">98% (5GB → 10MB)</span> and lowering infrastructure cost by 25%.
+            </li>
+            <li>
+              Architected an in-memory <strong>Bloom filter</strong> to short-circuit redundant
+              negative SKU lookups, cutting Redis/DB calls by 80% and saving
+              <span class="metric">$15K–$20K annually</span> while reducing tail latency.
+            </li>
+            <li>
+              Owned an in-house brand recommendation service that drove a
+              <span class="metric">30% sales lift</span>; shipped daily ingestion pipelines with
+              cache-aside reads for sub-100ms latency.
+            </li>
+            <li>
+              Authored a reusable Spring Boot starter standardizing RestTemplate, WebClient,
+              Redis caching, and JWT auth, removing 30% boilerplate across
+              <span class="metric">40+ microservices</span>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-company">Badhan</div>
+          <div class="job-date">MAY 2022 — JUN 2022</div>
+        </div>
+        <div class="job-role">Software Engineering Intern · Chennai</div>
+        <ul>
+          <li>
+            Developed a Java CLI (Lettuce) for managing 10+ Azure Redis clusters with
+            pattern-based ops and 8+ custom commands, cutting developer/QA effort by
+            <span class="metric">40%+</span>.
+          </li>
+          <li>
+            Shipped a real-time dashboard integrating 5+ data sources via JMS messaging.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Selected projects</h2>
+        <span class="section-line"></span>
+      </div>
+
+      <div class="project">
+        <div>
+          <div class="project-title">AI-Powered Knowledge Assistant</div>
+          <div class="project-desc">
+            Spring Boot RAG system over Confluence docs using Weaviate for vector retrieval and
+            Ollama for context-aware responses. Containerized with Docker, deployed on AKS.
+          </div>
+          <div class="project-stack">
+            <span>SPRING BOOT</span><span>WEAVIATE</span><span>OLLAMA</span><span>DOCKER</span><span>AKS</span>
+          </div>
+        </div>
+        <div class="project-date">AUG — OCT 2025</div>
+      </div>
+
+      <div class="project">
+        <div>
+          <div class="project-title">Deployment Tracker</div>
+          <div class="project-desc">
+            Deployment intelligence platform aggregating AKS metadata for 130+ microservices and
+            micro-frontends. React dashboard with timeline and calendar views for real-time
+            release tracking across non-prod and prod.
+          </div>
+          <div class="project-stack">
+            <span>AKS</span><span>AZURE FUNCTIONS</span><span>COSMOS DB</span><span>JENKINS</span><span>NEXT.JS</span>
+          </div>
+        </div>
+        <div class="project-date">JUN — JUL 2024</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Stack</h2>
+        <span class="section-line"></span>
+      </div>
+      <dl class="skills-grid">
+        <dt>Languages</dt>
+        <dd>Java, C++, JavaScript, SQL</dd>
+        <dt>Frameworks</dt>
+        <dd>Spring Boot, JPA, React, Mockito</dd>
+        <dt>Cloud &amp; DB</dt>
+        <dd>Azure (AKS, Service Bus, Functions), Cosmos DB, Azure SQL, Azure Redis</dd>
+        <dt>Tools</dt>
+        <dd>Docker, Kubernetes, Jenkins, Git, Talend, Webload</dd>
+      </dl>
+    </section>
+
+    <section>
+      <div class="section-label">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Selected achievements</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="achievements">
+        <div class="achievement">
+          <div class="achievement-icon">✦</div>
+          <div class="achievement-content">
+            <strong>JEE Advanced AIR 4027</strong>
+            JEE Main AIR 2971 (2019) — top 0.3% nationally among 1.2M+ candidates.
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">◆</div>
+          <div class="achievement-content">
+            <strong>CodeChef rank 47 / 12,000</strong>
+            Starters 43 (top 0.4%); Specialist on Codeforces; 6-star on HackerRank.
+          </div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-icon">✸</div>
+          <div class="achievement-content">
+            <strong>1,500+ problems solved</strong>
+            Across competitive programming, DSA, and system design platforms.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 · Ankit Singh</div>
+      <div><a href="mailto:raghuvanshiankit2000@gmail.com">raghuvanshiankit2000@gmail.com</a></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">PHONE NUMBER COPIED TO CLIPBOARD</div>
+
+  <script>
+    // Phone: copy to clipboard on click, show toast
+    const phoneBtn = document.getElementById('phone-btn');
+    const toast = document.getElementById('toast');
+    const PHONE = '+91 9939207107';
+
+    phoneBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(PHONE);
+      } catch (e) {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = PHONE;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      phoneBtn.classList.add('copied');
+      toast.classList.add('show');
+      setTimeout(() => {
+        phoneBtn.classList.remove('copied');
+        toast.classList.remove('show');
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
